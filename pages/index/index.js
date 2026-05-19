@@ -9,7 +9,6 @@ Page({
     cloudEnabled: false,
     dataSource: '',  // 'cloud' | 'local'
     cloudStatus: {},  // 云开发状态信息
-    // 弹窗相关
     showModal: false,
     currentNews: null
   },
@@ -144,67 +143,37 @@ Page({
     console.log('[首页] 下拉刷新完成');
   },
 
-  // 点击资讯项
-  onTapNews: async function (e) {
-    const { id, index } = e.currentTarget.dataset;
+  // 点击资讯项，跳转详情页
+  onTapNews: function (e) {
+    const { id } = e.currentTarget.dataset;
 
-    // 校验参数
-    if (typeof index !== 'number' || index < 0 || index >= this.data.newsList.length) {
-      console.error('[首页] 点击事件参数无效，index：', index);
+    if (!id) {
+      console.error('[首页] 点击事件缺少资讯ID');
       return;
     }
 
-    console.log('[首页] 点击公告，ID：', id, '索引：', index);
+    console.log('[首页] 点击公告，跳转详情页，ID：', id);
 
-    // 获取当前资讯并显示弹窗
-    const currentNews = this.data.newsList[index];
-    this.setData({
-      showModal: true,
-      currentNews: currentNews
-    });
-
-    // 更新本地阅读量
-    const newsList = this.data.newsList;
-    newsList[index].views = (newsList[index].views || 0) + 1;
-    newsList[index].viewsStr = this.formatViews(newsList[index].views);
-    this.setData({ newsList });
-
-    // 如果云数据库可用，尝试更新云端数据
-    if (this.data.cloudEnabled && id) {
-      try {
-        const db = app.getDB();
-        if (db) {
-          const result = await db.collection(config.collections.news).doc(id).update({
-            data: {
-              views: db.command.inc(1)
-            }
-          });
-
-          const validation = app.validateDBResult(result, 'update');
-          if (validation.valid) {
-            console.log('[首页] 阅读量更新成功');
-          } else {
-            console.warn('[首页] 阅读量更新结果异常：', validation.message);
-          }
-        }
-      } catch (err) {
-        console.error('[首页] 阅读量更新失败：', err.message);
+    wx.navigateTo({
+      url: '/pages/detail/detail?id=' + id,
+      fail: function (err) {
+        console.error('[首页] 跳转详情页失败：', err);
+        wx.showToast({
+          title: '跳转失败',
+          icon: 'none'
+        });
       }
-    }
-  },
-
-  // 关闭弹窗
-  closeModal: function () {
-    console.log('[首页] 关闭资讯弹窗');
-    this.setData({
-      showModal: false,
-      currentNews: null
     });
   },
 
-  // 阻止弹窗内容区域的点击事件冒泡
+  // 关闭弹窗（已弃用，保留兼容）
+  closeModal: function () {
+    console.log('[首页] 资讯弹窗已升级为详情页');
+  },
+
+  // 阻止弹窗内容区域的点击事件冒泡（已弃用，保留兼容）
   preventClose: function () {
-    // 空函数，阻止事件冒泡
+    // 空函数，保留兼容
   },
 
   // 格式化时间

@@ -1,0 +1,77 @@
+<!--pages/detail/detail.wxml-->
+<view class="detail-page">
+  <!-- 加载态 -->
+  <view class="loading-state" wx:if="{{status === 'loading'}}">
+    <view class="loading-icon"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空态（资讯不存在） -->
+  <view class="empty-state" wx:elif="{{status === 'empty'}}">
+    <view class="empty-icon">
+      <view class="icon-news"></view>
+    </view>
+    <text class="empty-title">资讯不存在</text>
+    <text class="empty-desc">该资讯可能已被删除或链接无效</text>
+    <button class="empty-btn" bindtap="goBack">返回列表</button>
+  </view>
+
+  <!-- 错误态（网络失败） -->
+  <view class="error-state" wx:elif="{{status === 'error'}}">
+    <view class="error-icon">
+      <text class="error-emoji">⚠</text>
+    </view>
+    <text class="error-title">网络异常</text>
+    <text class="error-desc">{{errorMessage || '加载失败，请检查网络后重试'}}</text>
+    <button class="error-btn" bindtap="loadDetail">重新加载</button>
+  </view>
+
+  <!-- 资讯详情内容 -->
+  <view class="detail-content" wx:elif="{{status === 'success'}}">
+    <!-- 头部：分类标签 -->
+    <view class="detail-header">
+      <view class="detail-category">{{news.category}}</view>
+    </view>
+
+    <!-- 标题 -->
+    <text class="detail-title">{{news.title}}</text>
+
+    <!-- 元信息：发布时间 + 阅读量 -->
+    <view class="detail-meta">
+      <view class="meta-time-wrap">
+        <text class="meta-time">{{news.timeStr}}</text>
+        <text class="meta-time-relative">· {{news.relativeTime}}</text>
+      </view>
+      <text class="meta-views">{{news.viewsStr}}阅读</text>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="detail-divider"></view>
+
+    <!-- 正文（多段文本） -->
+    <view class="detail-body">
+      <view class="content-paragraph" wx:for="{{paragraphs}}" wx:key="index">
+        <text class="content-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="detail-bottom-placeholder"></view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="detail-footer" wx:if="{{status === 'success'}}">
+    <button class="footer-btn" open-type="share">
+      <view class="footer-icon-wrap">
+        <view class="footer-share-icon"></view>
+      </view>
+      <text class="footer-text">分享</text>
+    </button>
+    <button class="footer-btn" bindtap="goBack">
+      <view class="footer-icon-wrap">
+        <view class="footer-back-icon"></view>
+      </view>
+      <text class="footer-text">返回列表</text>
+    </button>
+  </view>
+</view>
