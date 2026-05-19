@@ -1,0 +1,89 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部标题区 -->
+  <view class="header">
+    <view class="header-content">
+      <text class="app-title">工银e报</text>
+      <text class="app-subtitle">最新公告</text>
+    </view>
+    <!-- 数据来源标识 -->
+    <view class="data-source-badge {{dataSource === 'cloud' ? 'cloud' : 'local'}}">
+      <text class="badge-text">{{dataSource === 'cloud' ? '云端' : '本地'}}</text>
+    </view>
+  </view>
+
+  <!-- 数据来源详细提示 -->
+  <view class="data-source-tip" wx:if="{{dataSource === 'local' && !loading}}">
+    <text class="tip-icon">⚠</text>
+    <text class="tip-text">当前显示演示数据{{cloudStatus.errorMessage ? '（' + cloudStatus.errorMessage + '）' : '，开通云开发后显示真实数据'}}</text>
+  </view>
+
+  <!-- 加载中状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-icon"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 公告列表 -->
+  <view class="news-list" wx:elif="{{newsList.length > 0}}">
+    <view
+      class="news-item"
+      wx:for="{{newsList}}"
+      wx:key="_id"
+      bindtap="onTapNews"
+      data-id="{{item._id}}"
+      data-index="{{index}}"
+    >
+      <view class="news-index">{{index + 1}}</view>
+      <view class="news-content">
+        <text class="news-title">{{item.title}}</text>
+        <text class="news-desc">{{item.content}}</text>
+        <view class="news-meta">
+          <text class="news-category">{{item.category}}</text>
+          <text class="news-time">{{item.timeStr}}</text>
+          <text class="news-views">{{item.viewsStr}}阅读</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">
+      <view class="icon-home"></view>
+    </view>
+    <text class="empty-title">暂无公告</text>
+    <text class="empty-desc">下拉刷新获取最新内容</text>
+  </view>
+
+  <!-- 资讯详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-container" catchtap="preventClose">
+      <!-- 弹窗头部 -->
+      <view class="modal-header">
+        <view class="modal-category">{{currentNews.category}}</view>
+        <view class="modal-close" bindtap="closeModal">
+          <text class="close-icon">×</text>
+        </view>
+      </view>
+      
+      <!-- 弹窗内容 -->
+      <view class="modal-body">
+        <text class="modal-title">{{currentNews.title}}</text>
+        <view class="modal-meta">
+          <text class="meta-time">{{currentNews.timeStr}}</text>
+          <text class="meta-views">{{currentNews.viewsStr}}次阅读</text>
+        </view>
+        <view class="modal-divider"></view>
+        <scroll-view class="modal-content" scroll-y>
+          <text class="content-text">{{currentNews.content}}</text>
+        </scroll-view>
+      </view>
+      
+      <!-- 弹窗底部 -->
+      <view class="modal-footer">
+        <button class="modal-btn" bindtap="closeModal">我知道了</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,363 @@
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 30rpx;
+}
+
+/* 顶部标题区 */
+.header {
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  padding: 40rpx 30rpx 50rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8rpx;
+}
+
+.app-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 数据来源标识 */
+.data-source-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  margin-top: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.data-source-badge.cloud {
+  background: rgba(56, 239, 125, 0.2);
+  border: 1rpx solid rgba(56, 239, 125, 0.5);
+}
+
+.data-source-badge.local {
+  background: rgba(255, 193, 7, 0.2);
+  border: 1rpx solid rgba(255, 193, 7, 0.5);
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 数据来源提示 */
+.data-source-tip {
+  display: flex;
+  align-items: center;
+  background: #fff3cd;
+  padding: 16rpx 30rpx;
+  border-bottom: 1rpx solid #ffc107;
+}
+
+.tip-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #856404;
+  flex: 1;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.loading-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top-color: #C41230;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 公告列表 */
+.news-list {
+  padding: 20rpx 30rpx;
+}
+
+.news-item {
+  display: flex;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.news-index {
+  width: 50rpx;
+  height: 50rpx;
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.news-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.news-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+}
+
+.news-desc {
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.news-category {
+  font-size: 22rpx;
+  color: #C41230;
+  background: rgba(196, 18, 48, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.news-time,
+.news-views {
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 60rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 30rpx rgba(196, 18, 48, 0.3);
+}
+
+.icon-home {
+  width: 80rpx;
+  height: 80rpx;
+  background: #ffffff;
+  clip-path: polygon(50% 0%, 100% 40%, 100% 100%, 60% 100%, 60% 65%, 40% 65%, 40% 100%, 0% 100%, 0% 40%);
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 弹窗遮罩 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 40rpx;
+}
+
+/* 弹窗容器 */
+.modal-container {
+  width: 100%;
+  max-height: 80vh;
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 弹窗头部 */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+}
+
+.modal-category {
+  font-size: 24rpx;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.modal-close {
+  width: 56rpx;
+  height: 56rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-icon {
+  font-size: 40rpx;
+  color: #fff;
+  line-height: 1;
+}
+
+/* 弹窗内容 */
+.modal-body {
+  flex: 1;
+  padding: 30rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.meta-time,
+.meta-views {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.modal-divider {
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, #e0e0e0 50%, transparent 100%);
+  margin-bottom: 24rpx;
+}
+
+.modal-content {
+  flex: 1;
+  max-height: 400rpx;
+}
+
+.content-text {
+  font-size: 30rpx;
+  color: #444;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* 弹窗底部 */
+.modal-footer {
+  padding: 20rpx 30rpx 30rpx;
+}
+
+.modal-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-btn::after {
+  display: none;
+}

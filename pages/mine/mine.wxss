@@ -1,0 +1,279 @@
+/* pages/mine/mine.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #C41230 0%, #C41230 200rpx, #f5f5f5 200rpx);
+  padding-bottom: 40rpx;
+}
+
+/* 已登录用户区域 */
+.user-section {
+  padding: 25rpx 30rpx 59rpx;
+}
+
+.user-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.user-card-main {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+}
+
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 44rpx;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.username {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-id {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  width: 80rpx;
+  height: 52rpx;
+  font-size: 24rpx;
+  color: #C41230;
+  background: linear-gradient(135deg, #fff5f7 0%, #ffe8ec 100%);
+  border: 2rpx solid rgba(196, 18, 48, 0.3);
+  border-radius: 26rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* 数据统计区域 */
+.statistics-section {
+  background: #ffffff;
+  margin: 0 30rpx 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.stat-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.data-source-badge {
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.data-source-badge.cloud {
+  background: rgba(56, 239, 125, 0.15);
+}
+
+.data-source-badge.local {
+  background: rgba(255, 193, 7, 0.15);
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #666;
+  text-align: center;
+}
+
+.stat-content {
+  display: flex;
+  padding: 30rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #C41230;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 80rpx;
+  background: #f0f0f0;
+}
+
+/* 云开发状态提示 */
+.cloud-status-section {
+  padding: 0 30rpx 20rpx;
+}
+
+.cloud-status-tip {
+  display: flex;
+  align-items: flex-start;
+  background: #e3f2fd;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #90caf9;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  color: #1976d2;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1976d2;
+  margin-bottom: 8rpx;
+}
+
+.tip-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #1976d2;
+  line-height: 1.5;
+}
+
+/* 登录区域 */
+.login-section {
+  padding: 40rpx 30rpx;
+}
+
+.login-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.login-logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 80rpx;
+  border: 4rpx solid #f0f0f0;
+}
+
+.login-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.login-subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.login-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  border-radius: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-btn::after {
+  display: none;
+}
+
+.login-btn-text {
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.cloud-info {
+  margin-top: 30rpx;
+  text-align: center;
+}
+
+.cloud-info-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+
+/* 底部版本信息 */
+.footer {
+  text-align: center;
+  padding: 80rpx 0 40rpx;
+}
+
+.version {
+  display: block;
+  font-size: 24rpx;
+  color: #bbb;
+  margin-bottom: 8rpx;
+}
+
+.copyright {
+  display: block;
+  font-size: 20rpx;
+  color: #ccc;
+}

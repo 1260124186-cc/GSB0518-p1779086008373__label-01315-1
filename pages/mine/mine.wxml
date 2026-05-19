@@ -1,0 +1,83 @@
+<!--pages/mine/mine.wxml-->
+<view class="container">
+  <!-- 已登录状态 -->
+  <block wx:if="{{isLoggedIn}}">
+    <!-- 用户信息卡片 -->
+    <view class="user-section">
+      <view class="user-card">
+        <view class="user-card-main">
+          <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+          <view class="user-info">
+            <text class="username">{{userInfo.nickName || '微信用户'}}</text>
+            <text class="user-id">ID: ICBC{{userId}}</text>
+          </view>
+          <view class="logout-btn" bindtap="handleLogout">退出</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="statistics-section">
+      <view class="stat-header">
+        <text class="stat-title">数据统计</text>
+        <view class="data-source-badge {{dataSource === 'cloud' ? 'cloud' : 'local'}}">
+          <text class="badge-text">{{dataSource === 'cloud' ? '云端数据' : '本地数据'}}</text>
+        </view>
+      </view>
+      <view class="stat-content">
+        <view class="stat-item">
+          <text class="stat-value">{{statistics.readCount}}</text>
+          <text class="stat-label">公告总数</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{statistics.notificationCount}}</text>
+          <text class="stat-label">通知总数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 云开发状态提示 -->
+    <view class="cloud-status-section" wx:if="{{!cloudEnabled}}">
+      <view class="cloud-status-tip">
+        <text class="tip-icon">ℹ</text>
+        <view class="tip-content">
+          <text class="tip-title">云开发未连接</text>
+          <text class="tip-desc">{{cloudStatus.errorMessage || '当前使用本地演示数据，开通云开发后可使用完整功能'}}</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+
+  <!-- 未登录状态 -->
+  <block wx:else>
+    <view class="login-section">
+      <view class="login-card">
+        <view class="login-header">
+          <view class="login-logo">
+            <image class="logo-image" src="/images/default-avatar.png" mode="aspectFill"></image>
+          </view>
+          <text class="login-title">工银e报</text>
+          <text class="login-subtitle">登录后享受更多服务</text>
+        </view>
+
+        <!-- 微信快捷登录按钮 -->
+        <button class="login-btn" bindtap="wechatLogin" loading="{{loading}}">
+          <text class="login-btn-text">{{loading ? '登录中...' : '微信快捷登录'}}</text>
+        </button>
+
+        <!-- 云开发状态提示 -->
+        <view class="cloud-info" wx:if="{{!cloudEnabled}}">
+          <text class="cloud-info-text">提示：当前云开发未连接，将使用演示数据</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 版本信息 -->
+  <view class="footer">
+    <text class="version">工银e报 v1.0.0</text>
+    <text class="copyright">{{cloudEnabled ? '✓ 已连接云开发' : '○ 本地演示模式'}}</text>
+  </view>
+</view>

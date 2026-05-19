@@ -1,0 +1,79 @@
+<!--pages/notification/notification.wxml-->
+<view class="container">
+  <!-- 未登录状态 -->
+  <view class="login-required" wx:if="{{!isLoggedIn}}">
+    <view class="login-icon">
+      <view class="icon-notification"></view>
+    </view>
+    <text class="login-title">请先登录</text>
+    <text class="login-desc">登录后查看通知消息</text>
+    <button class="login-btn" bindtap="goToLogin">去登录</button>
+  </view>
+
+  <!-- 已登录状态 -->
+  <block wx:else>
+    <!-- 顶部操作栏 -->
+    <view class="header">
+      <view class="header-left">
+        <text class="header-title">通知中心</text>
+        <view class="unread-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+        <!-- 数据来源标识 -->
+        <view class="data-source-badge {{dataSource === 'cloud' ? 'cloud' : 'local'}}">
+          <text class="badge-text">{{dataSource === 'cloud' ? '云端' : '本地'}}</text>
+        </view>
+      </view>
+      <view class="header-actions">
+        <text class="action-btn" bindtap="markAllRead">全部已读</text>
+        <text class="action-btn" bindtap="clearAll">清空</text>
+      </view>
+    </view>
+
+    <!-- 数据来源详细提示 -->
+    <view class="data-source-tip" wx:if="{{dataSource === 'local' && !loading}}">
+      <text class="tip-icon">⚠</text>
+      <text class="tip-text">当前显示演示数据{{cloudStatus.errorMessage ? '（' + cloudStatus.errorMessage + '）' : ''}}</text>
+    </view>
+
+    <!-- 加载中状态 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-icon"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 通知列表 -->
+    <view class="notification-list" wx:elif="{{notifications.length > 0}}">
+      <view 
+        class="notification-item" 
+        wx:for="{{notifications}}" 
+        wx:key="_id"
+        bindtap="onTapNotification"
+        data-id="{{item._id}}"
+        data-index="{{index}}"
+        data-read="{{item.read}}"
+      >
+        <!-- 图标区域 -->
+        <view class="notification-icon-wrapper">
+          <image class="notification-icon" src="/images/icon-{{item.type}}.png" mode="aspectFit"></image>
+          <view class="unread-dot" wx:if="{{!item.read}}"></view>
+        </view>
+        <!-- 内容区域 -->
+        <view class="notification-content">
+          <view class="notification-header">
+            <text class="notification-title">{{item.title}}</text>
+            <text class="notification-time">{{item.timeStr}}</text>
+          </view>
+          <text class="notification-desc">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <view class="empty-icon">
+        <view class="icon-notification"></view>
+      </view>
+      <text class="empty-title">暂无通知</text>
+      <text class="empty-desc">您的通知消息将会显示在这里</text>
+    </view>
+  </block>
+</view>
