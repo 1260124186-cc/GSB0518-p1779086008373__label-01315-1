@@ -1,0 +1,239 @@
+/* pages/news-detail/news-detail.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.state-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 60rpx;
+}
+
+.loading-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top-color: #C41230;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 24rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.state-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.state-icon-box {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.empty-icon-box {
+  background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+
+.error-icon-box {
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  box-shadow: 0 8rpx 30rpx rgba(196, 18, 48, 0.3);
+}
+
+.state-inner-icon {
+  width: 70rpx;
+  height: 70rpx;
+  background: #ffffff;
+}
+
+.icon-empty {
+  clip-path: polygon(50% 0%, 100% 40%, 100% 100%, 60% 100%, 60% 65%, 40% 65%, 40% 100%, 0% 100%, 0% 40%);
+}
+
+.icon-error {
+  clip-path: polygon(50% 5%, 95% 90%, 5% 90%);
+  position: relative;
+}
+
+.state-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.state-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.state-btn {
+  padding: 20rpx 60rpx;
+  background: linear-gradient(135deg, #C41230 0%, #E8304A 100%);
+  border-radius: 44rpx;
+}
+
+.state-btn-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.detail-header {
+  background: #ffffff;
+  padding: 40rpx 30rpx 30rpx;
+}
+
+.detail-category-tag {
+  display: inline-flex;
+  background: rgba(196, 18, 48, 0.1);
+  padding: 6rpx 18rpx;
+  border-radius: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.category-tag-text {
+  font-size: 22rpx;
+  color: #C41230;
+  font-weight: 500;
+}
+
+.detail-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.5;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.meta-absolute-time {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.meta-relative-time {
+  font-size: 24rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.meta-views {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.detail-divider {
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, #e0e0e0 50%, transparent 100%);
+}
+
+.detail-body {
+  background: #ffffff;
+  padding: 30rpx;
+  margin-bottom: 120rpx;
+}
+
+.body-paragraph {
+  font-size: 30rpx;
+  color: #444;
+  line-height: 1.9;
+  text-align: justify;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.body-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.detail-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.footer-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+
+.footer-btn-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-bottom: 6rpx;
+}
+
+.icon-share {
+  background: #C41230;
+  clip-path: path('M22 32 L10 24 L2 24 L2 12 L10 12 L22 4 Z M28 14 C32 14 35 17 35 21 C35 25 32 28 28 28 M30 10 C36 10 41 15 41 21 C41 27 36 32 30 32');
+  transform: scale(0.9);
+}
+
+.icon-back {
+  background: #666;
+  clip-path: polygon(60% 0%, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 0% 50%);
+  transform: scale(0.8);
+}
+
+.footer-btn-text {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.share-btn {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  line-height: inherit;
+}
+
+.share-btn::after {
+  display: none;
+}
+
+.share-btn .footer-btn-text {
+  color: #C41230;
+}
+
+.footer-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #e5e5e5;
+}

@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/news-detail/news-detail",
     "pages/notification/notification",
     "pages/mine/mine"
   ],
