@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-icon"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view class="error-state" wx:elif="{{error}}">
+    <view class="error-icon">
+      <block wx:if="{{errorType === 'notFound'}}">
+        <view class="icon-doc"></view>
+      </block>
+      <block wx:else>
+        <view class="icon-wifi"></view>
+      </block>
+    </view>
+    <text class="error-title">{{errorType === 'notFound' ? '资讯不存在' : '加载失败'}}</text>
+    <text class="error-desc">{{error}}</text>
+    <view class="error-actions">
+      <button class="btn-retry" bindtap="onRetry" wx:if="{{errorType === 'network'}}">重新加载</button>
+      <button class="btn-back" bindtap="onBack">返回列表</button>
+    </view>
+  </view>
+
+  <view class="news-detail" wx:elif="{{news}}">
+    <view class="news-header">
+      <text class="news-title">{{news.title}}</text>
+      <view class="news-meta">
+        <text class="news-category">{{news.category}}</text>
+        <text class="news-time-absolute">{{news.absoluteTime}}</text>
+        <text class="news-time-relative">{{news.relativeTime}}</text>
+        <text class="news-views">{{news.viewsStr}}阅读</text>
+      </view>
+    </view>
+
+    <view class="news-divider"></view>
+
+    <scroll-view class="news-content" scroll-y>
+      <view class="content-paragraph" wx:for="{{news.paragraphs}}" wx:key="index">
+        <text>{{item}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="news-footer">
+      <button class="footer-btn btn-share" open-type="share" bindtap="onShare">
+        <view class="btn-icon icon-share"></view>
+        <text class="btn-text">分享</text>
+      </button>
+      <button class="footer-btn btn-back" bindtap="onBack">
+        <view class="btn-icon icon-back"></view>
+        <text class="btn-text">返回列表</text>
+      </button>
+    </view>
+  </view>
+</view>
