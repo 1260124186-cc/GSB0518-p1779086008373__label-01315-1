@@ -51,7 +51,7 @@
   "cloudfunctionRoot": "cloudfunctions/",
   "cloudbaseRoot": "cloudfunctions/",
   "libVersion": "3.14.2",
-  "appid": "wx9deb3d8032db623c",
+  "appid": "touristappid",
   "projectname": "工银e报",
   "condition": {},
   "editorSetting": {

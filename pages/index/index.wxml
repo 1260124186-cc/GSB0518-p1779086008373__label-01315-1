@@ -32,7 +32,6 @@
       wx:key="_id"
       bindtap="onTapNews"
       data-id="{{item._id}}"
-      data-index="{{index}}"
     >
       <view class="news-index">{{index + 1}}</view>
       <view class="news-content">
@@ -54,36 +53,5 @@
     </view>
     <text class="empty-title">暂无公告</text>
     <text class="empty-desc">下拉刷新获取最新内容</text>
-  </view>
-
-  <!-- 资讯详情弹窗 -->
-  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
-    <view class="modal-container" catchtap="preventClose">
-      <!-- 弹窗头部 -->
-      <view class="modal-header">
-        <view class="modal-category">{{currentNews.category}}</view>
-        <view class="modal-close" bindtap="closeModal">
-          <text class="close-icon">×</text>
-        </view>
-      </view>
-      
-      <!-- 弹窗内容 -->
-      <view class="modal-body">
-        <text class="modal-title">{{currentNews.title}}</text>
-        <view class="modal-meta">
-          <text class="meta-time">{{currentNews.timeStr}}</text>
-          <text class="meta-views">{{currentNews.viewsStr}}次阅读</text>
-        </view>
-        <view class="modal-divider"></view>
-        <scroll-view class="modal-content" scroll-y>
-          <text class="content-text">{{currentNews.content}}</text>
-        </scroll-view>
-      </view>
-      
-      <!-- 弹窗底部 -->
-      <view class="modal-footer">
-        <button class="modal-btn" bindtap="closeModal">我知道了</button>
-      </view>
-    </view>
   </view>
 </view>

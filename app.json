@@ -2,7 +2,8 @@
   "pages": [
     "pages/index/index",
     "pages/notification/notification",
-    "pages/mine/mine"
+    "pages/mine/mine",
+    "pages/news-detail/news-detail"
   ],
   "window": {
     "backgroundColor": "#F6F6F6",
